@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "copies": {
+    "3dviz-pro-max": {
+      "title": "3D 场景专家",
+      "blurb": "一句话变出能转、能动的三维场景，网页里的 3D 效果也能直接生成。"
+    },
+    "architecture-patterns": {
+      "title": "后端架构顾问",
+      "blurb": "服务越写越乱时，帮你把代码分层理清，改一处不带塌一整片。"
+    },
+    "brainstorming": {
+      "title": "动手前先问清楚",
+      "blurb": "接到需求先陪你确认目标、边界和方案，别做完才发现方向错了。"
+    },
+    "build-prod-package": {
+      "title": "一键打生产包",
+      "blurb": "说句「生产包」，自动构建、校验接口、压成 zip 并弹到文件夹。"
+    },
+    "computer-use": {
+      "title": "替你操作电脑",
+      "blurb": "截图看屏幕、点鼠标、敲键盘，帮你点按钮、填表、走完整界面流程。"
+    },
+    "deploy-hydro-service": {
+      "title": "水利平台上线",
+      "blurb": "连生产服务器，按改动自动判断发前端、后端还是全发，失败自动回滚。"
+    },
+    "deploy-test-env": {
+      "title": "测试环境发版",
+      "blurb": "构建前端、备份旧目录、上传替换、HTTP 校验，出问题自动回滚。"
+    },
+    "deploy-test-saas-patrol": {
+      "title": "SaaS 前端发版",
+      "blurb": "部署测试环境或打生产 zip，全自动带校验和回滚，两种交付一键盘。"
+    },
+    "diagnose-windows-sandbox-acl": {
+      "title": "权限问题排查",
+      "blurb": "Windows 上文件莫名读写不了时，查清是哪层权限挡路并当场修好。"
+    },
+    "diagnosing-superpowers": {
+      "title": "复盘 AI 翻车",
+      "blurb": "会话跑歪、重复劳动、太贵太慢，用它查清到底哪一步出的问题。"
+    },
+    "dispatching-parallel-agents": {
+      "title": "任务并行分发",
+      "blurb": "几件互不依赖的活，同时派给多个 AI 一起做，直接省掉等待时间。"
+    },
+    "e2e-testing": {
+      "title": "端到端测试",
+      "blurb": "给登录、增删改查、关键流程写自动化测试，改完代码敢上线。"
+    },
+    "executing-plans": {
+      "title": "照着计划落地",
+      "blurb": "方案定了之后，一步步改代码、跑测试，不在中途跑偏。"
+    },
+    "find-skills": {
+      "title": "全网找技能",
+      "blurb": "想要某种能力，先在 skills.sh、ClawHub、GitHub 三处搜，比安装量挑靠谱的。"
+    },
+    "findskills": {
+      "title": "ClawHub 搜索",
+      "blurb": "中文关键词也能搜，快速看看 ClawHub 上有没有现成的技能。"
+    },
+    "finishing-a-development-branch": {
+      "title": "收尾合分支",
+      "blurb": "功能做完后怎么合并、怎么清理，给一套不翻车的收尾流程。"
+    },
+    "frontend-design": {
+      "title": "前端视觉方向",
+      "blurb": "不想做出模板味界面时，帮你定字体、配色和布局的整体调性。"
+    },
+    "office": {
+      "title": "Office 总开关",
+      "blurb": "Word、Excel、PPT、PDF 的读写与转换入口，先开它再动文件。"
+    },
+    "office-docx": {
+      "title": "写 Word",
+      "blurb": "批量生成合同、报告、说明书，也能改现有文档的样式和结构。"
+    },
+    "office-pptx": {
+      "title": "做 PPT",
+      "blurb": "按主题成套生成幻灯片，套版式、插图表，也能读现有 PPT 提炼要点。"
+    },
+    "office-xlsx": {
+      "title": "做 Excel",
+      "blurb": "生成报表、写公式并重算校验，交付表格不用手搓。"
+    },
+    "planning-with-files-zh": {
+      "title": "长任务记文件",
+      "blurb": "大工程拆成计划、发现、进度三份文件，换会话也不丢上下文。"
+    },
+    "receiving-code-review": {
+      "title": "接住评审意见",
+      "blurb": "别人挑出问题时先判断对不对再改，不盲从也不硬扛。"
+    },
+    "requesting-code-review": {
+      "title": "发起代码评审",
+      "blurb": "干完活先自己请一轮评审，把低级问题挡在提交之前。"
+    },
+    "shadcn-ui": {
+      "title": "shadcn 组件库",
+      "blurb": "用 shadcn/ui 快速搭界面，找组件、改主题、从旧代码迁移都有谱。"
+    },
+    "skill-creator": {
+      "title": "造新技能",
+      "blurb": "从零写一个技能，或优化已有技能的触发词，还能跑评测看效果。"
+    },
+    "subagent-driven-development": {
+      "title": "子任务拆给 AI",
+      "blurb": "一个方案拆成几块，分给多个 AI 平行执行，最后统一验收。"
+    },
+    "systematic-debugging": {
+      "title": "系统查 Bug",
+      "blurb": "遇到报错别乱试，按步骤定位根因再改，改完能解释为什么。"
+    },
+    "test-driven-development": {
+      "title": "先测试再写码",
+      "blurb": "先定预期行为再实现，修过的 bug 不会反复回潮。"
+    },
+    "ui-ux-pro-max": {
+      "title": "界面设计军师",
+      "blurb": "配色、字体、风格、图表、无障碍，做页面前先让它出一套设计方案。"
+    },
+    "using-git-worktrees": {
+      "title": "开分支不打架",
+      "blurb": "新任务单独开工作树，跟主分支互不干扰，随时能丢。"
+    },
+    "using-superpowers": {
+      "title": "技能总入口",
+      "blurb": "开会话先读它，按规范决定这一轮该用哪个技能。"
+    },
+    "verification-before-completion": {
+      "title": "做完先自证",
+      "blurb": "说「完成了」之前必须跑命令拿到证据，不靠感觉。"
+    },
+    "web-design-guidelines": {
+      "title": "网页规范体检",
+      "blurb": "按 Web 界面规范体检 UI，查无障碍、可用性和常见坏味道。"
+    },
+    "writing-plans": {
+      "title": "写实施方案",
+      "blurb": "动手前把步骤、验收标准、风险写成计划，照着做不返工。"
+    },
+    "writing-skills": {
+      "title": "写技能文档",
+      "blurb": "写或改 SKILL.md，让它能被正确触发、内容还不啰嗦。"
+    },
+    "liquid-glass-design": {
+      "title": "液态玻璃设计",
+      "blurb": "苹果 iOS 26 的玻璃材质规范：模糊、反射、边缘高光与形变，做毛玻璃界面照着它调。"
+    }
+  }
+}

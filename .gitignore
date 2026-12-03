@@ -1,0 +1,22 @@
+# 构建产物：由 sync-skills.ps1 / generate.py 生成，可能含本机路径与敏感信息
+build-context/
+public/data/skills.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地配置与日志
+local.settings.json
+.env
+.env.*
+!.env.example
+*.log
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

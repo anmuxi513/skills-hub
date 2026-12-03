@@ -1,0 +1,37 @@
+[
+  {
+    "name": "office",
+    "description": "创建或编辑 Office 文件、检查 Office 文件与 PDF。渲染、转换或重算前先加载它，以启用 office_render / office_convert / office_recalculate。",
+    "detail": "DSH 内置技能。负责把 docx / xlsx / pptx / PDF 的渲染与转换能力挂到会话里；先用它，再调具体分技能。适用于任何“给我出个 Word / Excel / PPT / 把 PDF 转一下”的交付物场景。",
+    "category": "办公文档",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "office-docx",
+    "description": "创建、读取、编辑并校验 Word 文档（.docx）。",
+    "detail": "DSH 内置技能。批量生成合同、报告、说明书；解析现有 Word 结构；改样式与页眉页脚；输出前做结构校验。",
+    "category": "办公文档",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "office-pptx",
+    "description": "创建、读取、编辑并校验 PowerPoint 演示文稿（.pptx）。",
+    "detail": "DSH 内置技能。按主题生成整套幻灯片、套用版式、插入图表与图片；读取现有 PPT 提取要点。",
+    "category": "办公文档",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "office-xlsx",
+    "description": "读取、创建、编辑并校验 Excel 工作簿、数据与公式（.xlsx）。",
+    "detail": "DSH 内置技能。生成报表、透视汇总、写公式并重算校验；适合导出业务数据、做交付表格。",
+    "category": "办公文档",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "diagnose-windows-sandbox-acl",
+    "description": "Windows 上出现意外 DSH 沙箱拒绝时使用：workspace 写入或列目录失败，或本来能读的路径读不了。一条内置命令会检查该路径及每一级父目录，并在同一次运行里修好它证实的 ACL 问题。",
+    "detail": "DSH 内置技能。只处理“真 ACL 问题”；正常的沙箱越界拒绝不需要修复。命令会先诊断再动手，避免瞎改权限。",
+    "category": "环境 · 运维",
+    "color": "#FB7185"
+  }
+]

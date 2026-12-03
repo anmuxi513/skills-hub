@@ -1,0 +1,13 @@
+public/data/
+screenshots/
+tests/
+.github/
+local.settings.json
+README.md
+*.ps1
+.git
+.gitignore
+.gitattributes
+node_modules
+__pycache__
+*.pyc

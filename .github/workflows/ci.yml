@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check
+        run: python -m py_compile build/generate.py
+
+      - name: Smoke build
+        run: |
+          python build/generate.py \
+            --global-root tests/fixtures/global \
+            --builtin data/builtin.json \
+            --copy-file data/copy.zh.json \
+            --exclude-file data/exclude.json \
+            --out "$RUNNER_TEMP/skills.json"
+
+      - name: Assert output
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          path = os.path.join(os.environ["RUNNER_TEMP"], "skills.json")
+          with open(path, encoding="utf-8") as fh:
+              data = json.load(fh)
+
+          names = {skill["name"] for skill in data["skills"]}
+          assert "demo-skill" in names, names
+          assert not any(name.startswith("deploy-") for name in names), names
+          assert data["stats"]["excluded"] >= 1, data["stats"]
+          print("stats:", data["stats"])
+          PY

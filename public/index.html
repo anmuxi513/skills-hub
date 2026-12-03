@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技能大全 · Skills</title>
+<meta name="description" content="本机已收录的 AI 技能：中文名、通俗解释、来源与完整说明。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360c8ff'/%3E%3Cstop offset='.55' stop-color='%230a84ff'/%3E%3Cstop offset='1' stop-color='%235e5ce6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.2l2.1 5.2 5.5.4-4.2 3.6 1.3 5.4L16 18.9l-4.7 2.9 1.3-5.4-4.2-3.6 5.5-.4L16 7.2z' fill='%23fff' fill-opacity='.95'/%3E%3Ccircle cx='23.2' cy='23' r='2.4' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#grid">跳到技能列表</a>
+
+<div class="wall" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="blob b4"></span><span class="blob b5"></span>
+  <span class="grain"></span>
+</div>
+
+<div class="scroll-rail" aria-hidden="true"><span class="scroll-thumb" id="scroll-thumb"></span></div>
+<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+<div class="shell">
+  <header class="nav glass">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none">
+          <path d="M12 3.6l1.9 4.6 4.9.35-3.75 3.2 1.18 4.8L12 14.1 7.77 16.55l1.18-4.8L5.2 8.55l4.9-.35L12 3.6z" fill="#fff" fill-opacity=".95"/>
+          <circle cx="18.4" cy="18.2" r="2.2" fill="#fff" fill-opacity=".7"/>
+        </svg>
+      </span>
+      <span class="brand-name">技能大全</span>
+      <span class="pill" id="nav-count">36</span>
+    </a>
+    <div class="nav-meta"><span id="generated">—</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>你的 AI<br>都会什么。</h1>
+        <p class="lede" id="hero-lede"></p>
+        <div class="facts" id="hero-facts"></div>
+      </div>
+      <div class="hero-3d">
+        <canvas id="scene" role="img" aria-label="会跟着鼠标转头的机器人，周围环绕技能光点"></canvas>
+        <p class="hero-3d-hint" id="stage-hint">拖动看看</p>
+      </div>
+    </section>
+
+    <section class="bar glass" aria-label="搜索与筛选">
+      <div class="bar-row">
+        <label class="search" for="search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="search" type="search" placeholder="搜技能、用途、来源" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <div class="seg" id="scope" role="group" aria-label="按作用域筛选">
+          <button type="button" class="is-on" data-scope="all">全部</button>
+          <button type="button" data-scope="global">全局</button>
+          <button type="button" data-scope="project">项目</button>
+          <button type="button" data-scope="builtin">内置</button>
+        </div>
+        <div class="sort">
+          <select id="sort" aria-label="排序">
+            <option value="name">默认</option>
+            <option value="size">体积</option>
+            <option value="files">文件数</option>
+            <option value="recent">时间</option>
+          </select>
+        </div>
+      </div>
+      <div class="bar-row bar-row-2">
+        <div class="chips" id="chips" role="group" aria-label="按分类筛选"></div>
+        <p class="count" id="count" aria-live="polite">—</p>
+      </div>
+    </section>
+
+    <section id="grid" class="grid" aria-labelledby="grid-title">
+      <h2 id="grid-title" class="sr-only">技能列表</h2>
+    </section>
+
+    <p id="empty" class="empty" hidden>没有匹配的技能。<button type="button" id="reset">清空筛选</button></p>
+  </main>
+
+  <footer class="foot">
+    <span>数据来自 <code>generate.py</code> 扫描本机技能目录，默认排除 <code>deploy-*</code></span>
+    <span id="foot-time"></span>
+  </footer>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+  <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="ring-bg" cx="22" cy="22" r="20"></circle>
+    <circle class="ring-fg" id="ring-fg" cx="22" cy="22" r="20"></circle>
+  </svg>
+  <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-veil" data-close="1"></div>
+  <article class="sheet-panel glass-strong" tabindex="-1">
+    <header class="sheet-head">
+      <div class="sheet-title-row">
+        <div>
+          <h2 id="sheet-title">技能</h2>
+          <p class="sheet-name" id="sheet-name"></p>
+        </div>
+        <button type="button" class="close" id="sheet-close" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="sheet-blurb" id="sheet-blurb"></p>
+      <div class="sheet-tags" id="sheet-tags"></div>
+    </header>
+    <div class="sheet-facts" id="sheet-facts"></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </article>
+</div>
+
+<script src="assets/app.js" defer></script>
+<script type="module" src="assets/hero3d.js"></script>
+</body>
+</html>
